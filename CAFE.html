@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Café Bar Menu</title>
+  <style>
+    :root {
+      --bg1: #b8926a;
+      --bg2: #f3e6d3;
+      --bg3: #d7b899;
+      --bg4: #c49a6c;
+      --text: #3b2a1e;
+      --cardbg: rgba(255,255,255,0.6);
+    }
+
+    body.dark {
+      --bg1: #3a2c22;
+      --bg2: #5c4a3d;
+      --bg3: #7a6657;
+      --bg4: #2e221b;
+      --text: #f0e6d8;
+      --cardbg: rgba(50,40,30,0.6);
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3), var(--bg4));
+      background-size: 400% 400%;
+      animation: gradientShift 12s ease infinite;
+      margin: 0;
+      padding: 0;
+      color: var(--text);
+      transition: 0.5s;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      padding: 15px;
+      background: rgba(255,255,255,0.25);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: bold;
+      font-size: 1.1rem;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #d4a373;
+    }
+
+    #toggleMode {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      border: none;
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(5px);
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    #toggleMode:hover { background: rgba(255,255,255,0.9); }
+
+    header {
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+
+    .logo {
+      width: 120px;
+      margin-bottom: 10px;
+    }
+
+    .menu-section {
+      width: 90%;
+      max-width: 900px;
+      margin: 40px auto;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: 0.8s;
+    }
+
+    .menu-section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .menu-section h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    .card {
+      background: var(--cardbg);
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: 0.3s;
+      backdrop-filter: blur(6px);
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: rgba(255,255,255,0.3);
+      margin-top: 50px;
+      backdrop-filter: blur(5px);
+    }
+
+    .qr {
+      width: 140px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#coffee">Coffee</a>
+    <a href="#tea">Tea</a>
+    <a href="#snacks">Snacks</a>
+  </nav>
+
+  <button id="toggleMode">🌙 Dark Mode</button>
+
+  <header>
+    <img class="logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/A_small_cup_of_coffee.svg/768px-A_small_cup_of_coffee.svg.png" />
+    <h1>☕ Café Bar Menu</h1>
+    <p>Fresh • Local • Homemade</p>
+  </header>
+
+  <section class="menu-section" id="coffee">
+    <h2>☕ Coffee</h2>
+    <div class="card"><span class="item-name">💧 Espresso</span><span class="price">$2.50</span></div>
+    <div class="card"><span class="item-name">🌫 Americano</span><span class="price">$3.00</span></div>
+    <div class="card"><span class="item-name">🫧 Cappuccino</span><span class="price">$3.50</span></div>
+    <div class="card"><span class="item-name">🥛 Latte</span><span class="price">$4.00</span></div>
+  </section>
+
+  <section class="menu-section" id="tea">
+    <h2>🍵 Tea</h2>
+    <div class="card"><span class="item-name">🌿 Green Tea</span><span class="price">$2.80</span></div>
+    <div class="card"><span class="item-name">🍂 Black Tea</span><span class="price">$2.80</span></div>
+    <div class="card"><span class="item-name">🌼 Herbal Tea</span><span class="price">$3.20</span></div>
+  </section>
+
+  <section class="menu-section" id="snacks">
+    <h2>🥐 Snacks</h2>
+    <div class="card"><span class="item-name">🥐 Croissant</span><span class="price">$2.50</span></div>
+    <div class="card"><span class="item-name">🧁 Muffin</span><span class="price">$3.00</span></div>
+    <div class="card"><span class="item-name">🥪 Sandwich</span><span class="price">$5.50</span></div>
+  </section>
+
+  <footer>
+    <p>Scan to see mobile menu:</p>
+    <img class="qr" src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=Menu" />
+    <p>© 2025 Café Bar. All Rights Reserved.</p>
+  </footer>
+
+  <script>
+    const sections = document.querySelectorAll('.menu-section');
+    function reveal() {
+      sections.forEach(sec => {
+        const top = sec.getBoundingClientRect().top;
+        if (top < window.innerHeight - 100) sec.classList.add('visible');
+      });
+    }
+    window.addEventListener('scroll', reveal);
+    reveal();
+
+    document.getElementById('toggleMode').onclick = () => {
+      document.body.classList.toggle('dark');
+    };
+  </script>
+
+</body>
+</html>
